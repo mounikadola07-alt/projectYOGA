@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drop-In Pass | Prana Yoga</title>
+    <meta name="description" content="Buy a single drop-in class pass at Prana Yoga Space, Jubilee Hills, Hyderabad.">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a4731;
+            --primary-light: #2d6a4f;
+            --bg-light: #f8f5f0;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --border-color: #c5d5c0;
+            --sage: #8A9A7A;
+            --transition: all 0.3s ease;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Lato', sans-serif; background-color: var(--bg-light); color: var(--text-dark); line-height: 1.8; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(248, 245, 240, 0.97); backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color); padding: 1.1rem 3rem;
+            display: flex; align-items: center; justify-content: space-between; z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .logo { font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 3px; color: var(--primary); }
+        .back-link { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--sage); display: flex; align-items: center; gap: 8px; transition: var(--transition); }
+        .back-link:hover { color: var(--primary); transform: translateX(-4px); }
+
+        .page-wrap { max-width: 680px; margin: 0 auto; padding: 110px 30px 80px; }
+
+        /* Hero Banner */
+        .plan-hero {
+            background: var(--primary);
+            border-radius: 18px;
+            padding: 2.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(26, 71, 49, 0.25);
+        }
+        .plan-hero::before {
+            content: '';
+            position: absolute; top: -50px; right: -50px;
+            width: 200px; height: 200px; border-radius: 50%;
+            background: rgba(255,255,255,0.04); pointer-events: none;
+        }
+        .plan-hero .eyebrow { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 4px; color: rgba(255,255,255,0.6); display: block; margin-bottom: 0.5rem; }
+        .plan-hero h1 { font-family: 'Cinzel', serif; font-size: 2.2rem; color: #fff; margin-bottom: 0.5rem; }
+        .plan-hero .big-price { font-family: 'Cinzel', serif; font-size: 3rem; font-weight: 700; color: #fff; margin: 0.8rem 0 0.3rem; }
+        .plan-hero .big-price span { font-size: 1.1rem; font-weight: 400; opacity: 0.7; }
+        .plan-hero p { font-size: 0.9rem; color: rgba(255,255,255,0.7); max-width: 400px; margin: 0 auto; font-weight: 300; }
+        .includes-list { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-top: 1.2rem; }
+        .includes-list span { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.85); border-radius: 20px; padding: 5px 14px; font-size: 0.78rem; font-weight: 600; }
+
+        /* Form Card */
+        .form-card { background: var(--white); border: 1px solid var(--border-color); border-radius: 18px; padding: 2.8rem; box-shadow: 0 6px 30px rgba(0,0,0,0.05); }
+        .section-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--primary); margin-bottom: 1.4rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border-color); display: block; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+        .form-group { margin-bottom: 1.5rem; display: flex; flex-direction: column; }
+
+        label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--sage); margin-bottom: 0.5rem; }
+        input, select, textarea { font-family: 'Lato', sans-serif; font-size: 0.95rem; color: var(--text-dark); background: var(--bg-light); border: 1.5px solid var(--border-color); border-radius: 8px; padding: 12px 16px; width: 100%; transition: var(--transition); outline: none; appearance: none; }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary-light); background: var(--white); box-shadow: 0 0 0 3px rgba(26,71,49,0.08); }
+        input::placeholder, textarea::placeholder { color: #bbb; }
+        textarea { resize: vertical; min-height: 90px; }
+
+        /* Class radio pills */
+        .class-pills { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 0.3rem; }
+        .class-pills input[type="radio"] { display: none; }
+        .class-pills label { font-size: 0.82rem; font-weight: 700; text-transform: none; letter-spacing: 0.5px; padding: 9px 16px; border: 1.5px solid var(--border-color); border-radius: 8px; cursor: pointer; background: var(--bg-light); color: #888; transition: var(--transition); }
+        .class-pills input[type="radio"]:checked + label { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .class-pills label:hover { border-color: var(--primary); color: var(--primary); }
+
+        hr { border: none; border-top: 1px solid var(--border-color); margin: 1.6rem 0; }
+
+        .submit-btn { width: 100%; padding: 15px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-family: 'Cinzel', serif; font-size: 0.88rem; font-weight: 700; letter-spacing: 2px; cursor: pointer; transition: var(--transition); margin-top: 0.3rem; }
+        .submit-btn:hover { background: var(--sage); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(138,154,122,0.35); }
+
+        #successBox { display: none; text-align: center; padding: 3rem 2rem; }
+        .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+        #successBox h2 { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--primary); margin-bottom: 0.8rem; }
+        #successBox p { color: #6b6b6b; font-size: 1rem; }
+        .back-home { display: inline-block; margin-top: 2rem; padding: 12px 28px; background: var(--primary); color: #fff; border-radius: 8px; font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 2px; font-weight: 700; transition: var(--transition); }
+        .back-home:hover { background: var(--sage); }
+
+        .page-footer { text-align: center; padding: 2.5rem; font-size: 0.8rem; color: #aaa; letter-spacing: 2px; text-transform: uppercase; border-top: 1px solid var(--border-color); margin-top: 4rem; }
+
+        @media (max-width: 600px) {
+            .navbar { padding: 1rem 1.5rem; }
+            .page-wrap { padding: 95px 18px 60px; }
+            .form-card { padding: 2rem 1.4rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .plan-hero h1 { font-size: 1.8rem; }
+            .plan-hero .big-price { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">PRANA.</div>
+        <a href="index.html#pricing" class="back-link">&larr; Back to Memberships</a>
+    </nav>
+
+    <div class="page-wrap">
+
+        <!-- PLAN HERO -->
+        <div class="plan-hero">
+            <span class="eyebrow">One-Time Access</span>
+            <h1>Drop-In Pass</h1>
+            <div class="big-price">₹800 <span>/ class</span></div>
+            <p>Walk in, flow, leave refreshed. No commitment required — perfect for first-timers or visitors to Hyderabad.</p>
+            <div class="includes-list">
+                <span>✔ Any Single Class</span>
+                <span>✔ Mat Rental Included</span>
+                <span>✔ Valid 7 Days</span>
+            </div>
+        </div>
+
+        <div class="form-card">
+
+            <div id="successBox">
+                <div class="success-icon">&#10003;</div>
+                <h2>Pass Confirmed!</h2>
+                <p>Your Drop-In Pass is ready. Show up at the studio at your chosen time and we'll have everything prepared. See you on the mat!</p>
+                <a href="index.html" class="back-home">&larr; Return to Studio</a>
+            </div>
+
+            <form id="dropinForm" novalidate>
+
+                <span class="section-label">Your Details</span>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" placeholder="e.g. Aarav Mehta" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" placeholder="you@email.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+91 98765 43210">
+                </div>
+
+                <hr>
+
+                <span class="section-label">Choose Your Class</span>
+                <div class="form-group">
+                    <label>Select Session *</label>
+                    <div class="class-pills">
+                        <input type="radio" name="session" id="s-vinyasa" value="Morning Vinyasa" checked>
+                        <label for="s-vinyasa">Morning Vinyasa</label>
+
+                        <input type="radio" name="session" id="s-hatha" value="Traditional Hatha">
+                        <label for="s-hatha">Traditional Hatha</label>
+
+                        <input type="radio" name="session" id="s-dhyana" value="Dhyana & Nidra">
+                        <label for="s-dhyana">Dhyana & Nidra</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="classDate">Preferred Date *</label>
+                        <input type="date" id="classDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="timeSlot">Time Slot *</label>
+                        <select id="timeSlot" required>
+                            <option value="">— Pick a slot —</option>
+                            <option value="6:00 AM">6:00 AM – 7:30 AM</option>
+                            <option value="8:00 AM">8:00 AM – 9:30 AM</option>
+                            <option value="12:00 PM">12:00 PM – 1:00 PM</option>
+                            <option value="6:00 PM">6:00 PM – 7:30 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">First Time? Any Health Notes?</label>
+                    <textarea id="notes" placeholder="Let us know if this is your first yoga class, or share any injuries / health conditions our instructor should know about."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Reserve My Spot — ₹800 &rarr;</button>
+
+            </form>
+        </div>
+    </div>
+
+    <footer class="page-footer">&copy; 2024 Prana Yoga Space, Jubilee Hills, Hyderabad.</footer>
+
+    <script>
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('classDate').setAttribute('min', today);
+
+        document.getElementById('dropinForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name  = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const date  = document.getElementById('classDate').value;
+            const slot  = document.getElementById('timeSlot').value;
+
+            if (!name || !email || !date || !slot) { alert('Please fill in all required fields (*)'); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Please enter a valid email address.'); return; }
+
+            this.style.display = 'none';
+            const s = document.getElementById('successBox');
+            s.style.display = 'block';
+            s.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    </script>
+</body>
+</html>

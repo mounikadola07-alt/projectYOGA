@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30-Day Prana Flow Challenge | Prana Yoga</title>
+    <meta name="description" content="Register for the 30-Day Prana Flow Challenge at Prana Yoga Space, Jubilee Hills, Hyderabad.">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a4731;
+            --primary-light: #2d6a4f;
+            --bg-light: #f8f5f0;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --border-color: #c5d5c0;
+            --sage: #8A9A7A;
+            --gold: #c9a84c;
+            --transition: all 0.3s ease;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Lato', sans-serif; background-color: #1a1a1a; color: var(--text-dark); line-height: 1.8; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(20,20,20,0.96); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.08); padding: 1.1rem 3rem;
+            display: flex; align-items: center; justify-content: space-between; z-index: 1000;
+        }
+        .logo { font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 3px; color: var(--white); }
+        .back-link { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.5); display: flex; align-items: center; gap: 8px; }
+        .back-link:hover { color: var(--gold); transform: translateX(-4px); }
+
+        .page-wrap { max-width: 720px; margin: 0 auto; padding: 110px 30px 80px; }
+
+        /* Challenge Hero */
+        .challenge-hero {
+            background: linear-gradient(160deg, #0d1f15 0%, #1a4731 40%, #2a3d1e 100%);
+            border: 1px solid rgba(201,168,76,0.2);
+            border-radius: 20px; padding: 3.5rem 3rem;
+            margin-bottom: 2rem; text-align: center; position: relative; overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+        }
+        .challenge-hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at top center, rgba(201,168,76,0.08) 0%, transparent 65%);
+            pointer-events: none;
+        }
+        .challenge-hero .eyebrow {
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 5px; text-transform: uppercase;
+            color: var(--gold); display: block; margin-bottom: 1rem;
+        }
+        .challenge-hero h1 {
+            font-family: 'Cinzel', serif; font-size: 2.8rem; color: #fff;
+            line-height: 1.15; margin-bottom: 1rem; letter-spacing: 1px;
+        }
+        .challenge-hero h1 span { color: var(--gold); }
+        .challenge-hero p { font-size: 1rem; color: rgba(255,255,255,0.6); font-weight: 300; max-width: 460px; margin: 0 auto 2rem; }
+
+        /* Prize strip */
+        .prize-strip { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+        .prize-item {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.25);
+            border-radius: 10px; padding: 1rem 1.5rem; text-align: center; min-width: 140px;
+        }
+        .prize-item .prize-rank { font-size: 0.65rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 0.3rem; }
+        .prize-item .prize-name { font-family: 'Cinzel', serif; font-size: 0.9rem; color: #fff; font-weight: 700; display: block; }
+
+        /* Countdown strip */
+        .stats-strip {
+            display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+            border-top: 1px solid rgba(255,255,255,0.08); margin-top: 2rem; padding-top: 2rem;
+        }
+        .stat { text-align: center; }
+        .stat-num { font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 700; color: #fff; display: block; }
+        .stat-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.45); font-weight: 600; }
+
+        /* Form Card */
+        .form-card { background: var(--white); border: 1px solid var(--border-color); border-radius: 18px; padding: 2.8rem; box-shadow: 0 6px 30px rgba(0,0,0,0.15); }
+        .section-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--primary); margin-bottom: 1.4rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border-color); display: block; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+        .form-group { margin-bottom: 1.5rem; display: flex; flex-direction: column; }
+
+        label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--sage); margin-bottom: 0.5rem; }
+        input, select, textarea { font-family: 'Lato', sans-serif; font-size: 0.95rem; color: var(--text-dark); background: var(--bg-light); border: 1.5px solid var(--border-color); border-radius: 8px; padding: 12px 16px; width: 100%; transition: var(--transition); outline: none; appearance: none; }
+        input:focus, select:focus, textarea:focus { border-color: var(--gold); background: var(--white); box-shadow: 0 0 0 3px rgba(201,168,76,0.12); }
+        input::placeholder, textarea::placeholder { color: #bbb; }
+        textarea { resize: vertical; min-height: 100px; }
+
+        /* Radio pills */
+        .radio-group { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 0.3rem; }
+        .radio-group input[type="radio"] { display: none; }
+        .radio-group label { font-size: 0.82rem; font-weight: 700; text-transform: none; letter-spacing: 0.4px; padding: 9px 16px; border: 1.5px solid var(--border-color); border-radius: 8px; cursor: pointer; background: var(--bg-light); color: #888; transition: var(--transition); }
+        .radio-group input[type="radio"]:checked + label { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .radio-group label:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* Class checkboxes */
+        .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.3rem; }
+        .check-grid input[type="checkbox"] { display: none; }
+        .check-grid label { display: block; font-size: 0.83rem; font-weight: 700; text-transform: none; letter-spacing: 0.3px; padding: 10px 14px; border: 1.5px solid var(--border-color); border-radius: 8px; cursor: pointer; background: var(--bg-light); color: #888; transition: var(--transition); }
+        .check-grid input[type="checkbox"]:checked + label { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .check-grid label:hover { border-color: var(--primary); color: var(--primary); }
+
+        .checkbox-group { display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 1.6rem; }
+        .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; min-width: 18px; margin-top: 3px; accent-color: var(--primary); cursor: pointer; }
+        .checkbox-group label { font-size: 0.88rem; letter-spacing: 0; text-transform: none; color: #666; font-weight: 400; }
+
+        hr { border: none; border-top: 1px solid var(--border-color); margin: 1.6rem 0; }
+
+
+
+        .submit-btn {
+            width: 100%; padding: 15px; background: var(--primary); color: #fff;
+            border: none; border-radius: 8px; font-family: 'Cinzel', serif; font-size: 0.88rem;
+            font-weight: 700; letter-spacing: 2px; cursor: pointer; transition: var(--transition); margin-top: 0.3rem;
+        }
+        .submit-btn:hover { background: #0d2b1e; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(26,71,49,0.35); }
+
+        #successBox { display: none; text-align: center; padding: 3rem 2rem; }
+        .success-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        #successBox h2 { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--primary); margin-bottom: 0.8rem; }
+        #successBox p { color: #6b6b6b; font-size: 1rem; max-width: 420px; margin: 0 auto; }
+        .back-home { display: inline-block; margin-top: 2rem; padding: 12px 28px; background: var(--primary); color: #fff; border-radius: 8px; font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 2px; font-weight: 700; transition: var(--transition); }
+        .back-home:hover { background: var(--sage); }
+
+        .page-footer { text-align: center; padding: 2.5rem; font-size: 0.8rem; color: #555; letter-spacing: 2px; text-transform: uppercase; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 4rem; }
+
+        @media (max-width: 620px) {
+            .navbar { padding: 1rem 1.5rem; }
+            .page-wrap { padding: 95px 18px 60px; }
+            .form-card { padding: 2rem 1.4rem; }
+            .form-row, .check-grid { grid-template-columns: 1fr; }
+            .challenge-hero { padding: 2.5rem 1.5rem; }
+            .challenge-hero h1 { font-size: 2rem; }
+            .prize-strip { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">PRANA.</div>
+        <a href="index.html#contest" class="back-link">&larr; Back to Challenge</a>
+    </nav>
+
+    <div class="page-wrap">
+
+        <!-- CHALLENGE HERO -->
+        <div class="challenge-hero">
+            <span class="eyebrow">30-Day Challenge</span>
+            <h1>The Prana <span>Flow</span> Challenge</h1>
+            <p>20 classes in 30 days. Build an unbreakable practice, earn exclusive rewards, and transform your relationship with movement.</p>
+
+            <div class="prize-strip">
+                <div class="prize-item">
+                    <span class="prize-rank">Grand Prize</span>
+                    <span class="prize-name">6-Month Membership + Liforme Mat</span>
+                </div>
+                <div class="prize-item">
+                    <span class="prize-rank">Runner Up</span>
+                    <span class="prize-name">3-Month Membership + Wellness Kit</span>
+                </div>
+                <div class="prize-item">
+                    <span class="prize-rank">Finisher</span>
+                    <span class="prize-name">Workshop Pass + Prana Tote</span>
+                </div>
+            </div>
+
+            <div class="stats-strip">
+                <div class="stat"><span class="stat-num">30</span><span class="stat-label">Days</span></div>
+                <div class="stat"><span class="stat-num">20</span><span class="stat-label">Classes Required</span></div>
+                <div class="stat"><span class="stat-num">3</span><span class="stat-label">Prize Tiers</span></div>
+            </div>
+        </div>
+
+        <!-- FORM CARD -->
+        <div class="form-card">
+
+            <div id="successBox">
+                <div class="success-icon">&#10003;</div>
+                <h2>You're Registered!</h2>
+                <p>Welcome to the 30-Day Prana Flow Challenge. Your commitment starts now. We'll send your challenge guide and schedule to your email shortly.</p>
+                <a href="index.html" class="back-home">&larr; Return to Studio</a>
+            </div>
+
+            <form id="challengeForm" novalidate>
+
+                <span class="section-label">Your Details</span>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" placeholder="e.g. Priya Nair" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" placeholder="you@email.com" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="startDate">Challenge Start Date *</label>
+                        <input type="date" id="startDate" required>
+                    </div>
+                </div>
+
+                <hr>
+
+                <span class="section-label">Your Practice</span>
+
+                <div class="form-group">
+                    <label>Current Experience Level</label>
+                    <div class="radio-group">
+                        <input type="radio" name="level" id="lv-b" value="Beginner" checked>
+                        <label for="lv-b">Beginner</label>
+                        <input type="radio" name="level" id="lv-i" value="Intermediate">
+                        <label for="lv-i">Intermediate</label>
+                        <input type="radio" name="level" id="lv-a" value="Advanced">
+                        <label for="lv-a">Advanced</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Are you a current Prana member?</label>
+                    <div class="radio-group">
+                        <input type="radio" name="member" id="m-yes" value="Yes" checked>
+                        <label for="m-yes">Yes, I am a member</label>
+                        <input type="radio" name="member" id="m-no" value="No">
+                        <label for="m-no">No, I will sign up</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Which sessions will you focus on?</label>
+                    <div class="check-grid">
+                        <input type="checkbox" id="c-vinyasa" value="Morning Vinyasa" checked>
+                        <label for="c-vinyasa">Morning Vinyasa</label>
+
+                        <input type="checkbox" id="c-hatha" value="Traditional Hatha">
+                        <label for="c-hatha">Traditional Hatha</label>
+
+                        <input type="checkbox" id="c-dhyana" value="Dhyana & Nidra">
+                        <label for="c-dhyana">Dhyana & Nidra</label>
+
+                        <input type="checkbox" id="c-any" value="All Classes">
+                        <label for="c-any">All Available Classes</label>
+                    </div>
+                </div>
+
+                <hr>
+
+                <span class="section-label">Your Commitment</span>
+
+                <div class="form-group">
+                    <label for="motivation">Why are you taking this challenge?</label>
+                    <textarea id="motivation" placeholder="Share your intention — what do you hope to achieve in these 30 days?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="emergency">Emergency Contact (Name & Number)</label>
+                    <input type="text" id="emergency" placeholder="e.g. Rohan Nair — +91 91234 56789">
+                </div>
+
+                <div class="form-group">
+                    <label for="health">Health Notes or Injuries</label>
+                    <textarea id="health" placeholder="Any medical conditions, injuries, or physical limitations our instructors should know about."></textarea>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="consent" required>
+                    <label for="consent">I commit to the 30-Day Prana Flow Challenge and agree to the <strong>studio's Terms & Conditions</strong>. I understand that challenge results are tracked by studio attendance records.</label>
+                </div>
+
+                <button type="submit" class="submit-btn">Register for the Challenge &rarr;</button>
+
+            </form>
+        </div>
+    </div>
+
+    <footer class="page-footer">&copy; 2024 Prana Yoga Space, Jubilee Hills, Hyderabad.</footer>
+
+    <script>
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('startDate').setAttribute('min', today);
+
+
+
+        document.getElementById('challengeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name    = document.getElementById('fullName').value.trim();
+            const email   = document.getElementById('email').value.trim();
+            const phone   = document.getElementById('phone').value.trim();
+            const start   = document.getElementById('startDate').value;
+            const consent = document.getElementById('consent').checked;
+
+            if (!name || !email || !phone || !start) { alert('Please fill in all required fields (*).'); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Please enter a valid email address.'); return; }
+            if (!consent) { alert('Please accept the challenge terms to proceed.'); return; }
+
+            this.style.display = 'none';
+            const s = document.getElementById('successBox');
+            s.style.display = 'block';
+            s.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    </script>
+</body>
+</html>

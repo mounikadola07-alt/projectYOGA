@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Flow Membership | Prana Yoga</title>
+    <meta name="description" content="Sign up for the Prana Yoga Monthly Flow unlimited membership in Jubilee Hills, Hyderabad.">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a4731;
+            --primary-light: #2d6a4f;
+            --bg-light: #f8f5f0;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --border-color: #c5d5c0;
+            --sage: #8A9A7A;
+            --gold: #c9a84c;
+            --transition: all 0.3s ease;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Lato', sans-serif; background-color: #f0f4f1; color: var(--text-dark); line-height: 1.8; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(240, 244, 241, 0.97); backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color); padding: 1.1rem 3rem;
+            display: flex; align-items: center; justify-content: space-between; z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .logo { font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 3px; color: var(--primary); }
+        .back-link { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--sage); display: flex; align-items: center; gap: 8px; }
+        .back-link:hover { color: var(--primary); transform: translateX(-4px); }
+
+        .page-wrap { max-width: 740px; margin: 0 auto; padding: 110px 30px 80px; }
+
+        /* Hero Banner - Premium */
+        .plan-hero {
+            background: linear-gradient(135deg, #0d2b1e 0%, var(--primary) 60%, var(--primary-light) 100%);
+            border-radius: 20px; padding: 3rem 3rem 2.5rem;
+            margin-bottom: 2rem; position: relative; overflow: hidden;
+            box-shadow: 0 15px 45px rgba(26, 71, 49, 0.35);
+        }
+        .plan-hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 280px; height: 280px; border-radius: 50%; background: rgba(201,168,76,0.08); pointer-events: none; }
+        .plan-hero::after  { content: ''; position: absolute; bottom: -60px; left: 20px; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,0.03); pointer-events: none; }
+        .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+        .hero-left .eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 0.5rem; }
+        .hero-left h1 { font-family: 'Cinzel', serif; font-size: 2.4rem; color: #fff; line-height: 1.2; margin-bottom: 0.5rem; }
+        .hero-left p { font-size: 0.9rem; color: rgba(255,255,255,0.65); font-weight: 300; max-width: 360px; }
+        .hero-price { text-align: right; flex-shrink: 0; }
+        .hero-price .big-price { font-family: 'Cinzel', serif; font-size: 2.8rem; font-weight: 700; color: #fff; display: block; }
+        .hero-price .big-price span { font-size: 1rem; font-weight: 300; opacity: 0.7; }
+        .hero-price .save-badge { display: inline-block; background: var(--gold); color: #1a1a1a; border-radius: 4px; padding: 3px 10px; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; margin-top: 6px; }
+        .perks-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.8rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; }
+        .perk { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); font-size: 0.82rem; font-weight: 600; }
+        .perk .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+        /* Form Card */
+        .form-card { background: var(--white); border: 1px solid var(--border-color); border-radius: 18px; padding: 2.8rem; box-shadow: 0 6px 30px rgba(0,0,0,0.05); }
+        .section-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--primary); margin-bottom: 1.4rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border-color); display: block; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+        .form-group { margin-bottom: 1.5rem; display: flex; flex-direction: column; }
+
+        label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--sage); margin-bottom: 0.5rem; }
+        input, select, textarea { font-family: 'Lato', sans-serif; font-size: 0.95rem; color: var(--text-dark); background: var(--bg-light); border: 1.5px solid var(--border-color); border-radius: 8px; padding: 12px 16px; width: 100%; transition: var(--transition); outline: none; appearance: none; }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary-light); background: var(--white); box-shadow: 0 0 0 3px rgba(26,71,49,0.08); }
+        input::placeholder, textarea::placeholder { color: #bbb; }
+        textarea { resize: vertical; min-height: 100px; }
+
+        .radio-group { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 0.3rem; }
+        .radio-group input[type="radio"] { display: none; }
+        .radio-group label { font-size: 0.82rem; font-weight: 700; text-transform: none; letter-spacing: 0.4px; padding: 9px 16px; border: 1.5px solid var(--border-color); border-radius: 8px; cursor: pointer; background: var(--bg-light); color: #888; transition: var(--transition); }
+        .radio-group input[type="radio"]:checked + label { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .radio-group label:hover { border-color: var(--primary); color: var(--primary); }
+
+        .checkbox-group { display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 1.6rem; }
+        .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; min-width: 18px; margin-top: 3px; accent-color: var(--primary); cursor: pointer; }
+        .checkbox-group label { font-size: 0.88rem; letter-spacing: 0; text-transform: none; color: #666; font-weight: 400; }
+
+        hr { border: none; border-top: 1px solid var(--border-color); margin: 1.6rem 0; }
+
+        .submit-btn { width: 100%; padding: 15px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-family: 'Cinzel', serif; font-size: 0.88rem; font-weight: 700; letter-spacing: 2px; cursor: pointer; transition: var(--transition); margin-top: 0.3rem; }
+        .submit-btn:hover { background: var(--primary-light); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,71,49,0.3); }
+
+        #successBox { display: none; text-align: center; padding: 3rem 2rem; }
+        .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+        #successBox h2 { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--primary); margin-bottom: 0.8rem; }
+        #successBox p { color: #6b6b6b; font-size: 1rem; }
+        .back-home { display: inline-block; margin-top: 2rem; padding: 12px 28px; background: var(--primary); color: #fff; border-radius: 8px; font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 2px; font-weight: 700; transition: var(--transition); }
+        .back-home:hover { background: var(--sage); }
+
+        .page-footer { text-align: center; padding: 2.5rem; font-size: 0.8rem; color: #aaa; letter-spacing: 2px; text-transform: uppercase; border-top: 1px solid var(--border-color); margin-top: 4rem; }
+
+        @media (max-width: 620px) {
+            .navbar { padding: 1rem 1.5rem; }
+            .page-wrap { padding: 95px 18px 60px; }
+            .form-card { padding: 2rem 1.4rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .hero-top { flex-direction: column; gap: 1rem; }
+            .hero-price { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">PRANA.</div>
+        <a href="index.html#pricing" class="back-link">&larr; Back to Memberships</a>
+    </nav>
+
+    <div class="page-wrap">
+
+        <!-- PLAN HERO -->
+        <div class="plan-hero">
+            <div class="hero-top">
+                <div class="hero-left">
+                    <span class="eyebrow">Most Popular</span>
+                    <h1>Monthly Flow</h1>
+                    <p>Unlimited studio access all month long. Build a consistent practice and unlock your full potential.</p>
+                </div>
+                <div class="hero-price">
+                    <span class="big-price">₹5,500 <span>/ month</span></span>
+                    <span class="save-badge">BEST VALUE</span>
+                </div>
+            </div>
+            <div class="perks-row">
+                <div class="perk"><div class="dot"></div>Unlimited Classes</div>
+                <div class="perk"><div class="dot"></div>1 Guest Pass / Month</div>
+                <div class="perk"><div class="dot"></div>10% Off Workshops</div>
+                <div class="perk"><div class="dot"></div>Priority Booking</div>
+                <div class="perk"><div class="dot"></div>Member-Only Events</div>
+            </div>
+        </div>
+
+        <div class="form-card">
+
+            <div id="successBox">
+                <div class="success-icon">&#10003;</div>
+                <h2>Welcome to Prana!</h2>
+                <p>You're officially a Monthly Flow member. We'll send your welcome pack and studio access details to your email within 24 hours.</p>
+                <a href="index.html" class="back-home">&larr; Return to Studio</a>
+            </div>
+
+            <form id="monthlyForm" novalidate>
+
+                <span class="section-label">Personal Information</span>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" placeholder="e.g. Kavya Reddy" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" placeholder="you@email.com" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="emergency">Emergency Contact (Name & Number)</label>
+                    <input type="text" id="emergency" placeholder="e.g. Rohit Reddy — +91 91234 56789">
+                </div>
+
+                <hr>
+
+                <span class="section-label">Membership Preferences</span>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="startDate">Membership Start Date *</label>
+                        <input type="date" id="startDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prefTime">Preferred Class Time</label>
+                        <select id="prefTime">
+                            <option value="">— Any time —</option>
+                            <option value="6:00 AM">6:00 AM – 7:30 AM</option>
+                            <option value="8:00 AM">8:00 AM – 9:30 AM</option>
+                            <option value="12:00 PM">12:00 PM – 1:00 PM</option>
+                            <option value="6:00 PM">6:00 PM – 7:30 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Experience Level</label>
+                    <div class="radio-group">
+                        <input type="radio" name="level" id="lv-b" value="Beginner" checked>
+                        <label for="lv-b">Beginner</label>
+                        <input type="radio" name="level" id="lv-i" value="Intermediate">
+                        <label for="lv-i">Intermediate</label>
+                        <input type="radio" name="level" id="lv-a" value="Advanced">
+                        <label for="lv-a">Advanced</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Yoga Goals (select all that apply)</label>
+                    <div class="radio-group">
+                        <input type="radio" name="goal" id="g-stress" value="Stress Relief" checked>
+                        <label for="g-stress">Stress Relief</label>
+                        <input type="radio" name="goal" id="g-fitness" value="Fitness">
+                        <label for="g-fitness">Fitness</label>
+                        <input type="radio" name="goal" id="g-flex" value="Flexibility">
+                        <label for="g-flex">Flexibility</label>
+                        <input type="radio" name="goal" id="g-mind" value="Mindfulness">
+                        <label for="g-mind">Mindfulness</label>
+                    </div>
+                </div>
+
+                <hr>
+
+                <span class="section-label">Health & Notes</span>
+                <div class="form-group">
+                    <label for="health">Injuries or Medical Conditions</label>
+                    <textarea id="health" placeholder="Share any injuries, health conditions, or physical limitations. This helps our instructors tailor your practice safely."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="referral">How did you hear about us?</label>
+                    <select id="referral">
+                        <option value="">— Select —</option>
+                        <option>Instagram</option>
+                        <option>Friend / Family</option>
+                        <option>Google Search</option>
+                        <option>Walk-in / Noticed the Studio</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="consent" required>
+                    <label for="consent">I agree to Prana Yoga's <strong>Terms & Conditions</strong>. I understand the monthly membership auto-renews and fees are non-refundable after 7 days from the start date.</label>
+                </div>
+
+                <button type="submit" class="submit-btn">Become a Member — ₹5,500 / Month &rarr;</button>
+
+            </form>
+        </div>
+    </div>
+
+    <footer class="page-footer">&copy; 2024 Prana Yoga Space, Jubilee Hills, Hyderabad.</footer>
+
+    <script>
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('startDate').setAttribute('min', today);
+
+        document.getElementById('monthlyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name  = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const start = document.getElementById('startDate').value;
+            const ok    = document.getElementById('consent').checked;
+
+            if (!name || !email || !phone || !start) { alert('Please fill in all required fields (*).'); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Please enter a valid email address.'); return; }
+            if (!ok) { alert('Please agree to the Terms & Conditions to proceed.'); return; }
+
+            this.style.display = 'none';
+            const s = document.getElementById('successBox');
+            s.style.display = 'block';
+            s.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    </script>
+</body>
+</html>

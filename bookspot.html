@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Spot | Prana Yoga</title>
+    <meta name="description" content="Book your yoga session at Prana Yoga Space, Jubilee Hills, Hyderabad.">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #8A9A7A;
+            --warm-white: #F9F6F0;
+            --dark: #1a1a1a;
+            --text-dark: #2c2c2c;
+            --border: #ddd5c8;
+            --accent: #6B5B45;
+            --transition: all 0.3s ease;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--warm-white);
+            color: var(--text-dark);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: rgba(249, 246, 240, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.1rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--dark);
+        }
+
+        .back-link {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--sage);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .back-link:hover { color: var(--accent); transform: translateX(-4px); }
+
+        /* ===== PAGE ===== */
+        .page-wrap {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 110px 30px 80px;
+        }
+
+        /* ===== HEADER ===== */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .eyebrow {
+            font-family: 'Lato', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--sage);
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+
+        .page-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .page-header p {
+            font-size: 1rem;
+            color: #6b6b6b;
+            font-weight: 300;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        /* ===== SELECTED CLASS PILL ===== */
+        .class-pill-wrap {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .class-pill {
+            display: inline-block;
+            background: #e8f0e4;
+            color: #4a6741;
+            border: 1px solid #c8dac2;
+            border-radius: 30px;
+            padding: 8px 24px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* ===== FORM CARD ===== */
+        .form-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 3rem 2.8rem;
+            box-shadow: 0 6px 30px rgba(0,0,0,0.05);
+        }
+
+        /* ===== FORM ELEMENTS ===== */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.6rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--sage);
+            margin-bottom: 0.5rem;
+        }
+
+        input, select, textarea {
+            font-family: 'Lato', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--text-dark);
+            background: var(--warm-white);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            width: 100%;
+            transition: var(--transition);
+            outline: none;
+            appearance: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--sage);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(138, 154, 122, 0.15);
+        }
+
+        input::placeholder, textarea::placeholder { color: #bbb; }
+
+        textarea { resize: vertical; min-height: 110px; }
+
+        /* Experience radio pills */
+        .radio-group {
+            display: flex;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-group input[type="radio"] { display: none; }
+
+        .radio-group label {
+            text-transform: none;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 9px 18px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            background: var(--warm-white);
+            color: #888;
+            transition: var(--transition);
+        }
+
+        .radio-group input[type="radio"]:checked + label {
+            background: var(--sage);
+            border-color: var(--sage);
+            color: #fff;
+        }
+
+        .radio-group label:hover { border-color: var(--sage); color: var(--sage); }
+
+        /* Divider */
+        .form-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 1.8rem 0;
+        }
+
+        /* Submit */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--dark);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 0.3rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--sage);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(138, 154, 122, 0.35);
+        }
+
+        /* ===== SUCCESS STATE ===== */
+        #successBox {
+            display: none;
+            text-align: center;
+            padding: 3.5rem 2rem;
+        }
+
+        .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+        #successBox h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+        }
+
+        #successBox p { color: #6b6b6b; font-size: 1rem; }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 12px 28px;
+            background: var(--dark);
+            color: #fff;
+            border-radius: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .back-home:hover { background: var(--sage); }
+
+        /* ===== FOOTER ===== */
+        .page-footer {
+            text-align: center;
+            padding: 2.5rem;
+            font-size: 0.8rem;
+            color: #aaa;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .navbar { padding: 1rem 1.5rem; }
+            .page-wrap { padding: 95px 18px 60px; }
+            .form-card { padding: 2rem 1.4rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">PRANA.</div>
+        <a href="index.html" class="back-link">&larr; Back to Studio</a>
+    </nav>
+
+    <div class="page-wrap">
+
+        <div class="page-header">
+            <span class="eyebrow">Reserve Your Mat</span>
+            <h1>Book a Spot</h1>
+            <p>Fill in your details and we'll confirm your reservation within a few hours.</p>
+        </div>
+
+        <!-- Shows which class was selected (read from URL) -->
+        <div class="class-pill-wrap">
+            <span class="class-pill" id="classPill">Loading session...</span>
+        </div>
+
+        <div class="form-card">
+
+            <!-- SUCCESS STATE -->
+            <div id="successBox">
+                <div class="success-icon">&#10003;</div>
+                <h2>You're on the mat!</h2>
+                <p>Your spot has been reserved. We'll send a confirmation to your email shortly. See you at the studio.</p>
+                <a href="index.html" class="back-home">&larr; Return to Studio</a>
+            </div>
+
+            <!-- BOOKING FORM -->
+            <form id="bookForm" novalidate>
+
+                <!-- Full Name + Email -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="e.g. Ananya Sharma" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" placeholder="you@email.com" required>
+                    </div>
+                </div>
+
+                <!-- Phone + Date -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+                    </div>
+                    <div class="form-group">
+                        <label for="prefDate">Preferred Date *</label>
+                        <input type="date" id="prefDate" name="prefDate" required>
+                    </div>
+                </div>
+
+                <!-- Time Slot -->
+                <div class="form-group">
+                    <label for="timeSlot">Preferred Time Slot *</label>
+                    <select id="timeSlot" name="timeSlot" required>
+                        <option value="">— Choose a time —</option>
+                        <option value="6:00 AM – 7:30 AM">6:00 AM – 7:30 AM (Early Morning)</option>
+                        <option value="8:00 AM – 9:30 AM">8:00 AM – 9:30 AM (Morning)</option>
+                        <option value="12:00 PM – 1:00 PM">12:00 PM – 1:00 PM (Midday)</option>
+                        <option value="6:00 PM – 7:30 PM">6:00 PM – 7:30 PM (Evening)</option>
+                    </select>
+                </div>
+
+                <hr class="form-divider">
+
+                <!-- Experience Level -->
+                <div class="form-group">
+                    <label>Experience Level</label>
+                    <div class="radio-group">
+                        <input type="radio" name="level" id="ev-beginner" value="Beginner" checked>
+                        <label for="ev-beginner">Beginner</label>
+
+                        <input type="radio" name="level" id="ev-intermediate" value="Intermediate">
+                        <label for="ev-intermediate">Intermediate</label>
+
+                        <input type="radio" name="level" id="ev-advanced" value="Advanced">
+                        <label for="ev-advanced">Advanced</label>
+                    </div>
+                </div>
+
+                <!-- Special Notes -->
+                <div class="form-group">
+                    <label for="notes">Any Health Notes or Questions?</label>
+                    <textarea id="notes" name="notes" placeholder="Let us know about any injuries, medical conditions, or questions so our instructors can support you better."></textarea>
+                </div>
+
+                <!-- Hidden field to store class name -->
+                <input type="hidden" id="className" name="className">
+
+                <button type="submit" class="submit-btn" id="submitBtn">Confirm My Spot</button>
+
+            </form>
+        </div>
+
+    </div>
+
+    <footer class="page-footer">&copy; 2024 Prana Yoga Space, Jubilee Hills, Hyderabad.</footer>
+
+    <script>
+        // Read class name from URL query param
+        const params = new URLSearchParams(window.location.search);
+        const cls = params.get('class') || 'Yoga Session';
+        document.getElementById('classPill').textContent = cls;
+        document.getElementById('className').value = cls;
+
+        // Set today as minimum date
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('prefDate').setAttribute('min', today);
+
+        // Form submission
+        document.getElementById('bookForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name  = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const date  = document.getElementById('prefDate').value;
+            const slot  = document.getElementById('timeSlot').value;
+
+            if (!name || !email || !date || !slot) {
+                alert('Please fill in all required fields marked with *.');
+                return;
+            }
+
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            if (!emailOk) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+
+            // Show success
+            document.getElementById('bookForm').style.display = 'none';
+            document.getElementById('classPill').parentElement.style.display = 'none';
+            const box = document.getElementById('successBox');
+            box.style.display = 'block';
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    </script>
+
+</body>
+</html>
